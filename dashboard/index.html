@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard TKL-2</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        /* --- CSS DASAR --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+        body { font-family: 'Poppins', sans-serif; background: #111; color: white; }
+
+        /* --- TOMBOL HAMBURGER --- */
+        .hamburger {
+            position: fixed; top: 20px; left: 20px; z-index: 1000;
+            background: #222; border: 1px solid #00ffcc;
+            color: #00ffcc; padding: 10px 15px; border-radius: 5px;
+            cursor: pointer; font-weight: bold;
+        }
+
+        /* --- SIDEBAR --- */
+        .sidebar {
+            height: 100vh; width: 0; position: fixed;
+            top: 0; left: 0; background: #1a1a1a;
+            z-index: 999; overflow-x: hidden; transition: 0.4s;
+            padding-top: 80px; border-right: 1px solid #333;
+        }
+
+        .sidebar a {
+            display: block; padding: 15px 25px; color: #ccc;
+            text-decoration: none; transition: 0.3s; font-size: 1rem;
+        }
+
+        .sidebar a:hover { background: #222; color: #00ffcc; padding-left: 35px; }
+
+        /* --- ISI HALAMAN --- */
+        .container { padding: 80px 20px; max-width: 900px; margin: 0 auto; text-align: center; }
+        header { margin-bottom: 50px; }
+        header h1 { font-size: 2.5rem; color: #00ffcc; }
+        .card { 
+            background: #1a1a1a; padding: 30px; border-radius: 15px; 
+            margin-bottom: 20px; border: 1px solid #333; 
+        }
+        .img-box img { width: 100%; border-radius: 10px; margin-top: 20px; }
+
+        /* Overlay */
+        .overlay {
+            position: fixed; display: none; width: 100%; height: 100%;
+            top: 0; left: 0; background: rgba(0,0,0,0.8); z-index: 998;
+        }
+    </style>
+</head>
+<body>
+
+    <button class="hamburger" onclick="toggleMenu()">☰ MENU</button>
+    <div id="overlay" class="overlay" onclick="toggleMenu()"></div>
+
+    <div id="sidebar" class="sidebar">
+        <h2 style="text-align: center; color: #00ffcc; margin-bottom: 20px;">TKL - 2</h2>
+        
+        <a href="dashboard" onclick="toggleMenu()">🏠 Home Dashboard</a>
+        
+        <a href="galeri">📸 Archive Gallery</a>
+        
+        <hr style="border: 0.5px solid #333; margin: 10px 20px;">
+        <a href="index.html" style="font-size: 0.8rem; color: #666;">🚪 Exit Dashboard</a>
+    </div>
+
+    <div class="container" id="home">
+        <header>
+            <h1>Dashboard Alumni</h1>
+            <p>Memories of TKL - 2 | 2026</p>
+        </header>
+
+        <div class="card" id="lulus">
+            <h2>Momen Kelulusan</h2>
+            <div class="img-box">
+                <img src="https://d.top4top.io/p_3763a162b1.jpg" alt="Lulus">
+            </div>
+        </div>
+
+        <div class="card" id="pesan">
+            <h3>Pesan Masa Depan</h3>
+            <p style="margin-top: 15px; font-style: italic; color: #bbb;">
+                "SMK bukan cuma tempat belajar teori, tapi tempat di mana gua nemuin jati diri sebagai pengembang teknologi. Terima kasih buat semua kenangan pahit, manis, dan stresnya tugas. Sekarang saatnya terbang lebih tinggi bareng TKL - 2!"
+            </p>
+            <p style="margin-top: 10px; color: #00ffcc;">- ReyZ4YouXGod -</p>
+        </div>
+    </div>
+
+    <script>
+        function toggleMenu() {
+            const sb = document.getElementById("sidebar");
+            const ov = document.getElementById("overlay");
+            if (sb.style.width === "250px") {
+                sb.style.width = "0";
+                ov.style.display = "none";
+            } else {
+                sb.style.width = "250px";
+                ov.style.display = "block";
+            }
+        }
+    </script>
+</body>
+</html>
